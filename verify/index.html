@@ -494,7 +494,7 @@ const Pit = (() => {
   function build(team) {
     const rnd = rng(team.head), days = Array(TURNS + 2).fill(0);
     team.commits.forEach(c => days[Math.floor(c)]++);
-    const max = Math.max(...days);
+    const max = Math.max(1, ...days); // No submission: uniform benches and no lights.
     // a busy day digs a wider bench
     const wide = d => 1 + 1.5 * Math.sqrt((days[Math.max(0, Math.min(TURNS, d))] || 0) / max);
     const K = 48, cum = [0];
